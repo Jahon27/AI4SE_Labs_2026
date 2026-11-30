@@ -1,0 +1,6 @@
+{
+    "github.copilot.chat.languageContext.typescript.enabled": true,
+    "chat.viewSessions.orientation": "stacked",
+    "chat.useAgentSkills": true,
+    "python.terminal.useEnvFile": true
+}
