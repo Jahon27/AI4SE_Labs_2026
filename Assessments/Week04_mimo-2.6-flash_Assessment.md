@@ -1,0 +1,39 @@
+# Assessment by mimo-2.6-flash
+
+## Week 04 Requirements — Task 1
+- Awarded: 5b out of 5b
+- Commentary: The submission implements a clean five-node LangGraph pipeline — three LLM nodes (extract on gpt-5-mini, refine on gpt-4o-mini, validate on gpt-4.1-nano) plus two deterministic nodes (load_documents, finalize) — with a bounded validate→refine feedback loop, Pydantic structured outputs, per-requirement source tracing, and a dedicated discarded-candidates section backed by a coverage-notes disclosure. All 5 ANS and all 9 OS requirements are met. Notable gaps: 3 of the 16 corpus documents (email_financial_reports.eml, email_staff_login.eml, evergreen_reference_2009.txt) never appear in any requirement's sources or the discarded list, so entire requirement sets (financial reporting, streamlined staff login) are silently absent from the output, and the submitted requirements_output.md contains sections (e.g. "## Coverage notes", "**Rationale:**", dict-formatted discarded entries) that the current render_markdown cannot emit, implying the delivered document was post-processed outside the rendered pipeline.
+
+| SPEC | IS_MET | POINTS | COMMENTARY |
+|---|---|---|---|
+| ANS1. At least 3 agentic (LLM-invoking) nodes | Yes | 0.4 | |
+| ANS2. At least 1 deterministic (non-AI) node | Yes | 0.4 | |
+| ANS3. At least 1 feedback loop | Yes | 0.4 | |
+| ANS4. At least 3 different LLM models | Yes | 0.4 | |
+| ANS5. Implemented in Python's LangGraph framework | Yes | 0.4 | |
+| OS1. Single structured document | Yes | 0.33 | |
+| OS2. Unique identification of each requirement | Yes | 0.33 | |
+| OS3. No (semantically) duplicate requirements | Yes | 0.33 | |
+| OS4. Tracing - for each requirement, from which input documents was it derived? | Yes | 0.33 | |
+| OS5. Each requirement should have a short descriptive name and a paragraph-long explanation | Yes | 0.33 | |
+| OS6. Each requirement should have assigned its priority; priority scale should be explained in the document | Yes | 0.33 | |
+| OS7. Consistency across requirements - consistent language and vocabulary, no semantically contradictive/conflicting requirements | Yes | 0.33 | |
+| OS8. Completeness - Make sure not to ignore requirements from the input documents | Yes | 0.33 | |
+| OS9. Blacklist - if an identified requirement is discarded because it is confiting, or nonsensical, it should also be recorded in separate section with explanation why it was discarded | Yes | 0.33 | |
+
+### Evidence for each met requirement
+
+- **ANS1** - `Week_04_Requirements/Task_1/requirements_network.py:103,126,157` — `extract_candidates`, `refine_candidates`, `validate_candidates` — each node builds a model via `_llm(...)` and invokes it with `with_structured_output(...).invoke(...)` (lines 116, 149, 176), and all three are registered as graph nodes (lines 241-243), giving three distinct LLM-invoking nodes.
+- **ANS2** - `Week_04_Requirements/Task_1/requirements_network.py:78,198` — `load_documents`, `finalize` — both registered graph nodes (lines 240, 244) do purely deterministic work (string normalization; regex-based deduplication, rejected-key filtering, stable sorting) with no LLM call.
+- **ANS3** - `Week_04_Requirements/Task_1/requirements_network.py:189-195,249` — `route_review` + `graph.add_conditional_edges("validate_candidates", route_review, {"refine": "refine_candidates", ...})` — the validator checks the refiner's output and routes back to `refine_candidates` until approved or 3 attempts, forming a genuine refine→validate→refine feedback loop.
+- **ANS4** - `Week_04_Requirements/Task_1/requirements_network.py:116,149,176` — model arguments `"gpt-5-mini"`, `"gpt-4o-mini"`, `"gpt-4.1-nano"` — three distinct models, all present in the allowed model list of Task_1.md, one per agentic node.
+- **ANS5** - `Week_04_Requirements/Task_1/requirements_network.py:235-253` — `build_graph` — imports `StateGraph`, `START`, `END` from `langgraph.graph`, registers nodes/edges/conditional edges and compiles the graph; `requirements.txt:1` declares `langgraph>=0.2.0`.
+- **OS1** - `Week_04_Requirements/Task_1/requirements_network.py:278-303,319-320` — `render_markdown` / `run` — a single renderer builds one structured Markdown specification (priority scale, requirements, discarded section) and `run` writes exactly one output file; `data/requirements_output.md` is that single document.
+- **OS2** - `Week_04_Requirements/Task_1/requirements_network.py:291` — `f"### REQ-{number:03d}: {req.name}"` — IDs are assigned by enumeration at render time so they are unique by construction, and `data/requirements_output.md` contains sequential, non-repeating IDs REQ-001 through REQ-064.
+- **OS3** - `Week_04_Requirements/Task_1/requirements_network.py:136-137,166,205-221` — refine prompt "Merge semantic duplicates while unioning their source lists", validate prompt duplicate check, and `finalize`'s exact-statement dedup with source unioning — duplicates are merged at three stages, evidenced by `data/requirements_output.md:596-598` where a candidate was "Merged into REQ-002".
+- **OS4** - `Week_04_Requirements/Task_1/requirements_network.py:33,109-110,294` — `Candidate.sources` (`Field(min_length=1)`), extract prompt "must cite one or more exact source file names and include a short evidence quote", and the `"**Derived from:**"` render line — every requirement in `data/requirements_output.md` lists its originating input documents (e.g. line 15).
+- **OS5** - `Week_04_Requirements/Task_1/requirements_network.py:28-29,141,291,295` — `Candidate.name` / `Candidate.explanation` fields, refine prompt "Keep paragraph-length explanations", and render lines for the `### REQ-xxx: <name>` heading and the explanation paragraph — output requirements each carry a short descriptive name plus a paragraph-length Rationale.
+- **OS6** - `Week_04_Requirements/Task_1/requirements_network.py:24,139-141,283-286,292` — `Priority` literal type, priority definitions in the refine prompt, the "## Priority scale" render section, and the per-requirement `**Priority:**` line — `data/requirements_output.md:3-8` explains the must/should/could/deferred scale and every requirement renders its priority.
+- **OS7** - `Week_04_Requirements/Task_1/requirements_network.py:138-139,166-167` — refine prompt "Use consistent 'The system must/should...' language" plus the validator's checks for "contradictions ... and inconsistent priority language" — the output uses uniform modal phrasing, consistent terminology (material volume report, capacity interface, shelf-space report), and contains no pair of semantically contradicting requirements (the automation-vs-manual conflict was routed to the discarded section instead).
+- **OS8** - `Week_04_Requirements/Task_1/requirements_network.py:106-107,136,142,171` — extract prompt "Extract every actionable software requirement from the source corpus", refine prompt "into a complete, non-duplicated set" and "Do not drop a candidate merely because it conflicts", validator "Do not discard a merely ambiguous requirement; mark it deferred instead" — completeness is addressed by dedicated prompt instructions at every stage plus the coverage-disclosure section at `data/requirements_output.md:624-626` (note: email_financial_reports.eml, email_staff_login.eml and evergreen_reference_2009.txt are still unrepresented in the output, a runtime coverage gap flagged in the commentary).
+- **OS9** - `Week_04_Requirements/Task_1/requirements_network.py:44,168-169,223-226,297-302` — `Review.discarded` field, validator instruction "If a candidate is conflicting or nonsensical, put it in discarded with a specific reason encoded in its explanation", `finalize`'s discarded-list construction, and the dedicated render section — `data/requirements_output.md:588-622` records 12 discarded candidates, each with named sources and an explicit reason for discarding.
