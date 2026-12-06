@@ -45,3 +45,19 @@
 | OS7. Consistency across requirements - consistent language and vocabulary, no semantically contradictive/conflicting requirements | Yes | 0.33 | |
 | OS8. Completeness - Make sure not to ignore requirements from the input documents | Yes | 0.33 | |
 | OS9. Blacklist - if an identified requirement is discarded because it is confiting, or nonsensical, it should also be recorded in separate section with explanation why it was discarded | Yes | 0.33 | |
+
+# Week 05 Designing
+- Awarded: 5b out of 5b
+- Commentary: Breakdown below
+
+## Task 1
+- Awarded: 1.5b
+- Commentary: you nicely explore the architectures from perspective of concrete potential problems you consider important, nice
+
+## Task 2
+- Awarded: 1.5b
+- Commentary: nice revision record; I second your choice of mermaid over ASCII; also good point about repetition - LLM-generated texts tend to be that way and users are often too lazy to tackle it, so nice; the ADR is nicely structured and detailed; the comparison table is very nice, and great that you have an explicit rationale
+
+## Task 3
+- Awarded: 2b
+- Commentary: you are right that the user interaction cannot be replaced by skill in this instance, as many decisions need to be carried out by human; what the skill should do is reduce the need for typing complex prompts and potentially require less human interactions to complete the task at same quality (you have pioneered the task once in a long session, performing it again should cost you less); of course if the task is centered around conversation, you will still need to talk to the LLM; the habit of storing completed (complex) tasks/sessions as skills and reusing them can help you create your own personal toolbox you can rely on
