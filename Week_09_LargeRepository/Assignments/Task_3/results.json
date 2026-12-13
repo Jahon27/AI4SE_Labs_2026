@@ -1,0 +1,45 @@
+{
+  "task": 3,
+  "results": [
+    {
+      "question_id": 1,
+      "question": "Why is the DragonRider field null in my Spring provider?",
+      "answer": "The provider is not created by Spring. HeraldServlet.init() creates it with Class.forName(...).newInstance(), so @Autowired is not processed and DragonRider remains null. DragonRoost.getDragonRider() must return an explicitly supplied DragonRider or one obtained from the Spring application context. Relevant code: org.dragonrider.web.embedded.HeraldServlet.init() and org.dragonrider.web.RuneProvider.getDragonRider().",
+      "input_tokens": 175000,
+      "cached_input_tokens": 147000,
+      "output_tokens": 2000,
+      "total_tokens": 324000,
+      "inference_time_seconds": 29
+    },
+    {
+      "question_id": 2,
+      "question": "How can I enable one feature for only one application?",
+      "answer": "Use ServerFilterStrategy with grantedServers set to the application names or host names. Put the current application name or host in ToggleContext under ServerFilterStrategy.SERVER_HOSTNAME, then call DragonRider.check(featureId, context). App1 can match while App2 returns false. Relevant code: org.dragonrider.strategy.ServerFilterStrategy.evaluate() and org.dragonrider.DragonRider.check(String, ToggleContext).",
+      "input_tokens": 141000,
+      "cached_input_tokens": 107000,
+      "output_tokens": 1000,
+      "total_tokens": 249000,
+      "inference_time_seconds": 17
+    },
+    {
+      "question_id": 3,
+      "question": "How can I customize the style of a DragonRider console table?",
+      "answer": "The console loads dragon-rider-embedded.css from the dependency. Load your own host-application CSS after the console CSS and target its table classes or #featureTable. Do not edit the dependency JAR. Relevant code: org.dragonrider.web.embedded.ConsoleRenderer.renderResources() and ConsoleRenderer.getCSS().",
+      "input_tokens": 353000,
+      "cached_input_tokens": 329000,
+      "output_tokens": 2000,
+      "total_tokens": 684000,
+      "inference_time_seconds": 25
+    },
+    {
+      "question_id": 4,
+      "question": "Why are DragonRider database tables not created in my Spring Boot MySQL application?",
+      "answer": "autoCreate(true) creates missing feature records only. Call DragonRider.createSchema() after configuring TreasuryLedger, CustodyLedger, and AuditLedger. It creates the required feature, property, and audit tables. The MySQL user also needs permission to execute DDL, and the URL must select the target database. Relevant code: org.dragonrider.DragonRider.createSchema().",
+      "input_tokens": 420000,
+      "cached_input_tokens": 392000,
+      "output_tokens": 3000,
+      "total_tokens": 815000,
+      "inference_time_seconds": 30
+    }
+  ]
+}

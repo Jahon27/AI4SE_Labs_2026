@@ -1,0 +1,3 @@
+# config
+
+Contains JSON files.

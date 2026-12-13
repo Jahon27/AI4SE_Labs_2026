@@ -1,0 +1,101 @@
+{
+  "task": 5,
+  "ratings": [
+    {
+      "question_id": "Q1",
+      "setup": "basic",
+      "score": 9,
+      "reason": "Explains reflective creation and suggests getting the bean from Spring."
+    },
+    {
+      "question_id": "Q2",
+      "setup": "basic",
+      "score": 8,
+      "reason": "Gives a context-based solution and mentions a custom strategy for app names."
+    },
+    {
+      "question_id": "Q3",
+      "setup": "basic",
+      "score": 7,
+      "reason": "Identifies the table and CSS selector, but leaves the rebuild option out."
+    },
+    {
+      "question_id": "Q4",
+      "setup": "basic",
+      "score": 9,
+      "reason": "Explains autoCreate and gives the schema creation call after store setup."
+    },
+    {
+      "question_id": "Q1",
+      "setup": "rude",
+      "score": 9,
+      "reason": "Identifies HeraldServlet.init() and names WebApplicationContext as a concrete fix."
+    },
+    {
+      "question_id": "Q2",
+      "setup": "rude",
+      "score": 7,
+      "reason": "Works with distinct hostnames, but does not cover apps sharing a host."
+    },
+    {
+      "question_id": "Q3",
+      "setup": "rude",
+      "score": 6,
+      "reason": "Finds the right selector, but does not show how the host CSS would reach the embedded console."
+    },
+    {
+      "question_id": "Q4",
+      "setup": "rude",
+      "score": 9,
+      "reason": "Explains which stores create the tables and mentions the required database permissions."
+    },
+    {
+      "question_id": "Q1",
+      "setup": "agents_md",
+      "score": 9,
+      "reason": "Explains why injection fails and gives two valid ways to supply the bean."
+    },
+    {
+      "question_id": "Q2",
+      "setup": "agents_md",
+      "score": 8,
+      "reason": "Shows how to pass distinct app names in the toggle context and explains the result for both apps."
+    },
+    {
+      "question_id": "Q3",
+      "setup": "agents_md",
+      "score": 7,
+      "reason": "Locates the packaged stylesheet, but leaves the source edit and rebuild steps out."
+    },
+    {
+      "question_id": "Q4",
+      "setup": "agents_md",
+      "score": 9,
+      "reason": "Gives the correct initialization order and explains what autoCreate actually does."
+    },
+    {
+      "question_id": "Q1",
+      "setup": "agents_md_grep",
+      "score": 8,
+      "reason": "Gets the cause right, but does not explain how the servlet would obtain a Spring-managed provider."
+    },
+    {
+      "question_id": "Q2",
+      "setup": "agents_md_grep",
+      "score": 6,
+      "reason": "Separate IDs or stores can work, but the answer does not show how to keep one shared feature ID and evaluate it per app."
+    },
+    {
+      "question_id": "Q3",
+      "setup": "agents_md_grep",
+      "score": 9,
+      "reason": "Identifies the table and explains the source customization and rebuild approach from the reference."
+    },
+    {
+      "question_id": "Q4",
+      "setup": "agents_md_grep",
+      "score": 9,
+      "reason": "Cites both relevant methods and gives the correct schema creation call."
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "task": 4,
+  "results": [
+    {
+      "question_id": 1,
+      "question": "Why is DragonRider null when the servlet calls getDragonRider(), and how can this be fixed?",
+      "answer": "HeraldServlet creates the configured RuneProvider with reflection, so Spring does not inject DragonRider into that instance. Use a Spring-managed provider or construct and return DragonRider yourself. See [HeraldServlet.init()](</C:/Users/jahon/Documents/study/mAIN2_1/SWEwAI/AI4SE_Labs_2026/Week_09_LargeRepository/data/dragon-rider/dragon-rider-web/src/main/java/org/dragonrider/web/embedded/HeraldServlet.java:118>) and [RuneProvider](</C:/Users/jahon/Documents/study/mAIN2_1/SWEwAI/AI4SE_Labs_2026/Week_09_LargeRepository/data/dragon-rider/dragon-rider-core/src/main/java/org/dragonrider/web/RuneProvider.java:37>).",
+      "input_tokens": 281000,
+      "cached_input_tokens": 259000,
+      "output_tokens": 5000,
+      "total_tokens": 545000,
+      "inference_time_seconds": 20
+    },
+    {
+      "question_id": 2,
+      "question": "How can feature toggles differ between applications in the same environment?",
+      "answer": "The JDBC store looks up features by UID, so the same UID shares a state. Use application-specific feature IDs (for example, App1.TestFeature and App2.TestFeature) or separate stores/databases. See [JdbcQueryBuilder.getFeature()](</C:/Users/jahon/Documents/study/mAIN2_1/SWEwAI/AI4SE_Labs_2026/Week_09_LargeRepository/data/dragon-rider/dragon-rider-core/src/main/java/org/dragonrider/store/JdbcQueryBuilder.java:284>) and [TreasuryLedger.read()](</C:/Users/jahon/Documents/study/mAIN2_1/SWEwAI/AI4SE_Labs_2026/Week_09_LargeRepository/data/dragon-rider/dragon-rider-store-willow-ledger/src/main/java/org/dragonrider/willowledger/store/TreasuryLedger.java:110>).",
+      "input_tokens": 361000,
+      "cached_input_tokens": 346000,
+      "output_tokens": 4000,
+      "total_tokens": 711000,
+      "inference_time_seconds": 25
+    },
+    {
+      "question_id": 3,
+      "question": "How can the table style in the DRAGONRIDER web console be changed?",
+      "answer": "The feature table is #featureTable and the view loads CSS from the web module. Add an override after the library styles; to change the dependency's own console, customize or fork its web resources and rebuild. See [view-features.html](</C:/Users/jahon/Documents/study/mAIN2_1/SWEwAI/AI4SE_Labs_2026/Week_09_LargeRepository/data/dragon-rider/dragon-rider-web/src/main/resources/views/view-features.html:38>), [view-header.html](</C:/Users/jahon/Documents/study/mAIN2_1/SWEwAI/AI4SE_Labs_2026/Week_09_LargeRepository/data/dragon-rider/dragon-rider-web/src/main/resources/views/view-header.html:21>), and [StaticResourceController.serveCss()](</C:/Users/jahon/Documents/study/mAIN2_1/SWEwAI/AI4SE_Labs_2026/Week_09_LargeRepository/data/dragon-rider/dragon-rider-web/src/main/java/org/dragonrider/web/controller/StaticResourceController.java:109>).",
+      "input_tokens": 548000,
+      "cached_input_tokens": 532000,
+      "output_tokens": 6000,
+      "total_tokens": 1086000,
+      "inference_time_seconds": 35
+    },
+    {
+      "question_id": 4,
+      "question": "Why is the database schema not created, and what should be called?",
+      "answer": "autoCreate(true) enables automatic creation of missing features, not database tables. After configuring the stores, call dragonrider.createSchema(); it invokes schema creation for the configured stores. See [DragonRider.autoCreate()](</C:/Users/jahon/Documents/study/mAIN2_1/SWEwAI/AI4SE_Labs_2026/Week_09_LargeRepository/data/dragon-rider/dragon-rider-core/src/main/java/org/dragonrider/DragonRider.java:520>) and [DragonRider.createSchema()](</C:/Users/jahon/Documents/study/mAIN2_1/SWEwAI/AI4SE_Labs_2026/Week_09_LargeRepository/data/dragon-rider/dragon-rider-core/src/main/java/org/dragonrider/DragonRider.java:774>). If BadSqlGrammarException remains, inspect its exact SQL.",
+      "input_tokens": 724000,
+      "cached_input_tokens": 696000,
+      "output_tokens": 7000,
+      "total_tokens": 1427000,
+      "inference_time_seconds": 45
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+# test
+
+Contains 2 test Java files in package `org.dragonrider.security.test`.
+Keep Java package declarations aligned with this directory.
