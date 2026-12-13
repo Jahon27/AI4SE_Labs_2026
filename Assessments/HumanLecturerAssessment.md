@@ -61,3 +61,31 @@
 ## Task 3
 - Awarded: 2b
 - Commentary: you are right that the user interaction cannot be replaced by skill in this instance, as many decisions need to be carried out by human; what the skill should do is reduce the need for typing complex prompts and potentially require less human interactions to complete the task at same quality (you have pioneered the task once in a long session, performing it again should cost you less); of course if the task is centered around conversation, you will still need to talk to the LLM; the habit of storing completed (complex) tasks/sessions as skills and reusing them can help you create your own personal toolbox you can rely on
+
+# Week 06 Implementation
+- Awarded: 3.75b out of 5b
+- Commentary: Breakdown below
+
+## Task 1
+- Awarded: 0.5b
+- Commentary: CLI commands are the most reasonable option here, so nice
+
+## Task 2
+- Awarded: 0.25b
+- Commentary: for source codes, it would have been better to use AST-aware chunking; when using line-based chunking, it is good to make them partly overlap, to avoid context-based information loss; nice that you enable processing even non-code files; there is a tradeoff when using whitelist of extensions - you might lose important files in a different repository, however, this also partially works as a safeguard - you know exactly what files you are processing and can set safety measurements accordingly
+
+## Task 3
+- Awarded: 1.5b
+- Commentary: cool that you use code-oriented embedder (after initial attempts with non-code one); for storage, a vector database would have been more interesting over plain JSON
+
+## Task 4
+- Awarded: 0.5b
+- Commentary: cosine for vector similarity is the default, but usually also the best, so nice
+
+## Task 5
+- Awarded: 1b
+- Commentary: nice that your setup worked for all test cases (after including a repair loop, an extra nice feature)
+
+## Bonus 1
+- Awarded: 0b
+- Commentary: nothing submitted
